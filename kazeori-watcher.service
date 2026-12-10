@@ -1,0 +1,16 @@
+[Unit]
+Description=Kazeori document launcher
+After=xochitl.service
+
+[Service]
+ExecStartPre=/bin/sh -c 'if [ -f /home/root/kazeori/watcher.log ]; then tail -c 32768 /home/root/kazeori/watcher.log > /home/root/kazeori/watcher.log.tmp && mv /home/root/kazeori/watcher.log.tmp /home/root/kazeori/watcher.log; fi'
+ExecStart=/home/root/kazeori/kazeori-watcher /home/root/kazeori
+WorkingDirectory=/home/root/kazeori
+Restart=always
+RestartSec=5
+KillMode=process
+StandardOutput=append:/home/root/kazeori/watcher.log
+StandardError=append:/home/root/kazeori/watcher.log
+
+[Install]
+WantedBy=multi-user.target
