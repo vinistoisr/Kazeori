@@ -4,6 +4,21 @@ A pen-first paper-airplane puzzle for the **reMarkable 2** e-ink tablet. You don
 
 Sketch sumi-ink strokes across a washi-paper sheet and the plane rides them like rails: ramps, hairpins, even full loop-the-loops. Thread it through origami stars and into the ensō ring, using as little ink as you can. Native Qt 6 / QML, offline, no cloud, launched by opening a document in *My files*.
 
+<p align="center">
+  <img src="docs/demo.gif" width="45%" alt="Kazeori demo: drawing wind strokes, the plane threading a ring and tearing through a shoji screen" />
+</p>
+
+<details>
+<summary>More screenshots (drawing wind, shredding the shoji, win card)</summary>
+<p align="center">
+  <img src="docs/gameplay.png" width="31%" alt="Sheet I: a wind stroke and the live dotted preview" />
+  <img src="docs/shred.png" width="31%" alt="Sheet II: a firm stroke aimed at the shoji screen" />
+  <img src="docs/win.png" width="31%" alt="Win card with star rating" />
+</p>
+</details>
+
+> Images are captures of the real app running on a PC (offscreen Qt render with simulated pen input), not photos of the tablet. On the device the e-ink panel refreshes more slowly and in partial updates.
+
 > **Status:** an experiment, not a finished game. Works on the author's reMarkable 2 with a Marker Plus. Other models and firmware versions are untested. Independent open-source project, not affiliated with reMarkable AS.
 
 ## How it plays
@@ -76,9 +91,10 @@ Delete the **Kazeori** document from *My files* too.
 ```sh
 node test/engine.test.js                                   # physics and mechanics tests
 uv run --with PySide6 python test/render.py shot.png       # offscreen render on PC
+uv run --with PySide6 python test/demo.py out/             # re-record the docs images
 ```
 
-Note: the offscreen PC render may show placeholder boxes instead of text depending on installed fonts.
+The PC render uses `QT_QPA_FONTDIR`, or falls back to `C:/Windows/Fonts` or `/usr/share/fonts/truetype`. Without fonts, text shows as placeholder boxes.
 
 ## Safety
 
